@@ -1,32 +1,74 @@
-# React + TypeScript + Vite
+# dorischen
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Personal website of Doris Chen, frontend engineer — a single page built around a
+five-row typographic marquee and a solid "sticker" headline.
 
-Currently, two official plugins are available:
+Live: <https://dorischen.vercel.app/>
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- **Pointer-driven marquee** — five rows of `DORIS CHEN DORIS CHEN` /
+  `CHEN DORIS CHEN DORIS`, shifting horizontally with the cursor, direction
+  alternating per row. Nothing animates on its own.
+- **Fraunces 900 + Inclusive Sans** — self-hosted variable fonts via Fontsource.
+- **LinkedIn blue palette** — defined as Tailwind `@theme` tokens.
+- **Accessible by construction** — the marquee is decorative (`aria-hidden`,
+  `pointer-events-none`), the `<h1>` is the only exposed name, and motion is
+  skipped when `prefers-reduced-motion: reduce` or `pointer: coarse` matches.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Stack
 
-## Expanding the Oxlint configuration
+- Vite 8, React 19, TypeScript 7
+- Tailwind CSS 4 (CSS-first, via `@tailwindcss/vite` — no config file)
+- Fontsource variable fonts
+- Prettier with `prettier-plugin-tailwindcss`, oxlint
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+## Getting started
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Open <http://localhost:5173>.
+
+## Scripts
+
+| Command                | Description                           |
+| ---------------------- | ------------------------------------- |
+| `npm run dev`          | Start the dev server with HMR         |
+| `npm run build`        | Type-check and build to `dist/`       |
+| `npm run preview`      | Serve the production build locally    |
+| `npm run lint`         | Lint with oxlint                      |
+| `npm run format`       | Format with Prettier (sorts Tailwind) |
+| `npm run format:check` | Check formatting without writing      |
+
+## Structure
+
+```text
+src/
+  main.tsx               entry; font imports then global CSS
+  App.tsx                page shell; the <h1> is the accessible name
+  components/Marquee.tsx decorative five-row marquee
+  index.css              Tailwind import, @theme tokens, marquee CSS
+public/
+  favicon.svg            Fraunces "D" monogram
+```
+
+## Accessibility
+
+- The marquee is hidden from assistive tech and never focusable or clickable.
+- No autoplay; motion is user-driven and disabled for reduced motion and coarse
+  pointers, with transforms reset when disabled.
+- No cursor hiding, zoom blocking, or scroll lockdowns.
+
+## Fonts
+
+Fraunces is imported from `@fontsource-variable/fraunces/full.css` rather than
+the default `index.css` cut, because the `opsz`/`SOFT`/`WONK` axes are needed at
+display sizes. Inclusive Sans is used for body copy.
+
+## Deployment
+
+Deployed on Vercel from `main`. Vercel auto-detects Vite; the build output is
+`dist/`, and no additional configuration is required.
