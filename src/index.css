@@ -1,9 +1,10 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @theme {
-  --font-sans: "Inclusive Sans Variable", ui-sans-serif, system-ui,
-    -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Fraunces Variable", ui-serif, Georgia, serif;
+  --font-sans:
+    'Inclusive Sans Variable', ui-sans-serif, system-ui, -apple-system,
+    'Segoe UI', sans-serif;
+  --font-display: 'Fraunces Variable', ui-serif, Georgia, serif;
 
   --breakpoint-xs: 30rem;
 
@@ -37,8 +38,8 @@ body {
   font-weight: 900;
   font-optical-sizing: auto;
   font-variation-settings:
-    "SOFT" 0,
-    "WONK" 1;
+    'SOFT' 0,
+    'WONK' 1;
   line-height: 1;
   letter-spacing: -0.02em;
   text-transform: uppercase;
