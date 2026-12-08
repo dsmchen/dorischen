@@ -22,10 +22,12 @@ Vite 8, React 19, TypeScript 7, Tailwind CSS 4 (CSS-first, via
 
 ## Structure
 
+- `index.html` — document head: title, description, canonical, OG/Twitter tags
 - `src/main.tsx` — entry; font imports then `./index.css`
 - `src/App.tsx` — page shell; the `<h1>` is the accessible name
 - `src/components/Marquee.tsx` — decorative five-row marquee
 - `src/index.css` — Tailwind import, `@theme` tokens, marquee CSS
+- `public/favicon.svg` — blue tile with the Fraunces "D" as an outlined path
 
 No router, state library, or data fetching. Keep it that way unless required.
 
@@ -36,6 +38,8 @@ No router, state library, or data fetching. Keep it that way unless required.
 - Tokens: `--color-paper`, `--color-ink`, `--color-linkedin`,
   `--color-linkedin-dark`, `--color-linkedin-light`. Utilities: `bg-paper`,
   `text-ink`, `bg-linkedin`.
+- Font tokens: `--font-sans` (Inclusive Sans) and `--font-display`
+  (Fraunces). The headline uses `font-display font-black`.
 - Custom breakpoint: `xs` = 30rem.
 - Prefer utilities; hand-written CSS only for what utilities can't express
   (currently just `.marquee` / `.marquee__row`).
@@ -77,3 +81,7 @@ No router, state library, or data fetching. Keep it that way unless required.
 - Fraunces full latin woff2 is ~121 kB. Avoid adding more families or weights.
 - Arbitrary shadows with theme vars work:
   `shadow-[6px_6px_0_var(--color-linkedin-dark)]`.
+- The production URL is hardcoded twice in `index.html` (`canonical` and
+  `og:url`). Update both together.
+- `favicon.svg` holds a glyph converted to a path, not `<text>`: an SVG favicon
+  cannot load a webfont. Don't "simplify" it.

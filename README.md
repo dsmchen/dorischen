@@ -12,6 +12,8 @@ Live: <https://dorischen.vercel.app/>
   alternating per row. Nothing animates on its own.
 - **Fraunces 900 + Inclusive Sans** — self-hosted variable fonts via Fontsource.
 - **LinkedIn blue palette** — defined as Tailwind `@theme` tokens.
+- **Social metadata** — title, description, canonical URL, Open Graph and
+  Twitter card metadata, plus a Fraunces "D" favicon.
 - **Accessible by construction** — the marquee is decorative (`aria-hidden`,
   `pointer-events-none`), the `<h1>` is the only exposed name, and motion is
   skipped when `prefers-reduced-motion: reduce` or `pointer: coarse` matches.
@@ -30,7 +32,7 @@ npm install
 npm run dev
 ```
 
-Open <http://localhost:5173>.
+Requires Node 20.19 or newer (Vite 8). Open <http://localhost:5173>.
 
 ## Scripts
 
@@ -46,6 +48,7 @@ Open <http://localhost:5173>.
 ## Structure
 
 ```text
+index.html             document head: title, description, canonical, OG/Twitter
 src/
   main.tsx               entry; font imports then global CSS
   App.tsx                page shell; the <h1> is the accessible name
