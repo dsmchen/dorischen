@@ -9,7 +9,7 @@ function App() {
         {/* One card: blue name block over a tinted panel the same width, so the
             panel reads as part of the sticker rather than a patch. */}
         <div className="-rotate-1.5 shadow-[6px_6px_0_var(--color-linkedin-dark)] xs:shadow-[8px_8px_0_var(--color-linkedin-dark)]">
-          <h1 className="bg-linkedin px-6 py-3 text-center font-display text-4xl leading-none font-black tracking-tight text-paper uppercase xs:px-8 xs:text-6xl sm:text-8xl">
+          <h1 className="bg-linkedin px-6 py-3 text-center font-display text-4xl leading-none font-black tracking-tight text-paper uppercase xs:px-8 xs:text-6xl sm:px-8 sm:text-[5.25rem] md:text-8xl lg:text-[7rem] xl:text-[7.75rem]">
             DORIS CHEN
           </h1>
           <div className="flex flex-col items-center gap-3 bg-paper-deep px-6 py-4 xs:px-8 sm:py-5">
