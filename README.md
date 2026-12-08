@@ -72,3 +72,9 @@ display sizes. Inclusive Sans is used for body copy.
 
 Deployed on Vercel from `main`. Vercel auto-detects Vite; the build output is
 `dist/`, and no additional configuration is required.
+
+## Credits
+
+- [mono mono](https://monomono.studio/)
+- [One Page Love](https://onepagelove.com/)
+- [By Womxn — Design Research](https://www.design-research.be/by-womxn/)
