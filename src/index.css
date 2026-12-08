@@ -3,4 +3,59 @@
 @theme {
   --font-sans: "Inclusive Sans Variable", ui-sans-serif, system-ui,
     -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Fraunces Variable", ui-serif, Georgia, serif;
+
+  --breakpoint-xs: 30rem;
+
+  --color-paper: #f4f2ee;
+  --color-ink: #1d2226;
+  --color-linkedin: #0a66c2;
+  --color-linkedin-dark: #004182;
+  --color-linkedin-light: #378fe9;
+}
+
+body {
+  background: var(--color-paper);
+}
+
+.marquee {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: clip;
+}
+
+.marquee__row {
+  height: 20dvh;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: 20dvh;
+  font-weight: 900;
+  font-optical-sizing: auto;
+  font-variation-settings:
+    "SOFT" 0,
+    "WONK" 1;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: clamp(2px, 0.35vw, 6px) var(--color-linkedin);
+  will-change: transform;
+}
+
+@supports not (-webkit-text-stroke: 1px black) {
+  .marquee__row {
+    color: var(--color-linkedin);
+  }
+}
+
+@media (prefers-contrast: more) {
+  .marquee__row {
+    color: var(--color-linkedin-dark);
+    -webkit-text-stroke-width: 0;
+  }
 }
