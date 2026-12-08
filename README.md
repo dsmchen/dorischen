@@ -10,6 +10,8 @@ Live: <https://dorischen.vercel.app/>
 - **Pointer-driven marquee** — five rows of `DORIS CHEN DORIS CHEN` /
   `CHEN DORIS CHEN DORIS`, shifting horizontally with the cursor, direction
   alternating per row. Nothing animates on its own.
+- **Role and links** — `Frontend Engineer` with GitHub and LinkedIn, stacked
+  under the name inside the same card.
 - **Fraunces 900 + Inclusive Sans** — self-hosted variable fonts via Fontsource.
 - **LinkedIn blue palette** — defined as Tailwind `@theme` tokens.
 - **Social metadata** — title, description, canonical URL, Open Graph and
@@ -48,14 +50,15 @@ Requires Node 20.19 or newer (Vite 8). Open <http://localhost:5173>.
 ## Structure
 
 ```text
-index.html             document head: title, description, canonical, OG/Twitter
+index.html                   document head: title, description, canonical, Open Graph
 src/
-  main.tsx               entry; font imports then global CSS
-  App.tsx                page shell; the <h1> is the accessible name
-  components/Marquee.tsx decorative five-row marquee
-  index.css              Tailwind import, @theme tokens, marquee CSS
+  main.tsx                   entry; font imports then global CSS
+  App.tsx                    page shell; card with h1, role, links
+  components/Marquee.tsx     decorative five-row marquee
+  components/SocialLinks.tsx GitHub and LinkedIn links
+  index.css                  Tailwind import, @theme tokens, marquee CSS
 public/
-  favicon.svg            Fraunces "D" monogram
+  favicon.svg                Fraunces "D" monogram
 ```
 
 ## Accessibility

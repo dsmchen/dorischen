@@ -1,13 +1,24 @@
 import { Marquee } from './components/Marquee';
+import { SocialLinks } from './components/SocialLinks';
 
 function App() {
   return (
     <main className="relative min-h-dvh overflow-clip bg-paper">
       <Marquee />
-      <div className="relative z-10 flex min-h-dvh flex-col items-center justify-center px-6">
-        <h1 className="inline-block -rotate-2 bg-linkedin px-4 py-2 font-display text-3xl leading-none font-black tracking-tight text-paper uppercase shadow-[6px_6px_0_var(--color-linkedin-dark)] xs:px-6 xs:py-3 xs:text-5xl xs:shadow-[8px_8px_0_var(--color-linkedin-dark)] sm:text-7xl">
-          DORIS CHEN
-        </h1>
+      <div className="relative z-10 flex min-h-dvh items-center justify-center px-6">
+        {/* One card: blue name block over a tinted panel the same width, so the
+            panel reads as part of the sticker rather than a patch. */}
+        <div className="-rotate-1.5 shadow-[6px_6px_0_var(--color-linkedin-dark)] xs:shadow-[8px_8px_0_var(--color-linkedin-dark)]">
+          <h1 className="bg-linkedin px-6 py-3 text-center font-display text-4xl leading-none font-black tracking-tight text-paper uppercase xs:px-8 xs:text-6xl sm:text-8xl">
+            DORIS CHEN
+          </h1>
+          <div className="flex flex-col items-center gap-3 bg-paper-deep px-6 py-4 xs:px-8 sm:py-5">
+            <p className="text-xs tracking-[0.28em] text-ink uppercase xs:text-sm">
+              Frontend Engineer
+            </p>
+            <SocialLinks />
+          </div>
+        </div>
       </div>
     </main>
   );

@@ -26,6 +26,7 @@ Vite 8, React 19, TypeScript 7, Tailwind CSS 4 (CSS-first, via
 - `src/main.tsx` — entry; font imports then `./index.css`
 - `src/App.tsx` — page shell; the `<h1>` is the accessible name
 - `src/components/Marquee.tsx` — decorative five-row marquee
+- `src/components/SocialLinks.tsx` — GitHub and LinkedIn links
 - `src/index.css` — Tailwind import, `@theme` tokens, marquee CSS
 - `public/favicon.svg` — blue tile with the Fraunces "D" as an outlined path
 
@@ -35,9 +36,9 @@ No router, state library, or data fetching. Keep it that way unless required.
 
 - Tailwind v4 has no `tailwind.config.js` or PostCSS config. Add design tokens
   in `@theme` inside `src/index.css`.
-- Tokens: `--color-paper`, `--color-ink`, `--color-linkedin`,
-  `--color-linkedin-dark`, `--color-linkedin-light`. Utilities: `bg-paper`,
-  `text-ink`, `bg-linkedin`.
+- Tokens: `--color-paper`, `--color-paper-deep` (card panel), `--color-ink`,
+  `--color-linkedin`, `--color-linkedin-dark`, `--color-linkedin-light`.
+  Utilities: `bg-paper`, `bg-paper-deep`, `text-ink`, `bg-linkedin`.
 - Font tokens: `--font-sans` (Inclusive Sans) and `--font-display`
   (Fraunces). The headline uses `font-display font-black`.
 - Custom breakpoint: `xs` = 30rem.
@@ -56,8 +57,11 @@ No router, state library, or data fetching. Keep it that way unless required.
 ## Accessibility (hard constraints)
 
 - The marquee is decorative: `aria-hidden`, `pointer-events-none`,
-  `select-none`, never focusable or clickable. Screen readers must see only the
-  `<h1>`.
+  `select-none`, never focusable or clickable. Assistive tech should reach only
+  the `<h1>`, the role line, and the two links.
+- Links are real UI: text labels (icons are `aria-hidden`), ≥44px tall targets,
+  a visible `focus-visible` outline, and an underline so the affordance is not
+  colour alone.
 - No autoplay. Motion is pointer-driven only and must be skipped when
   `(prefers-reduced-motion: reduce)` or `(pointer: coarse)` matches; reset
   transforms when motion is disabled.
