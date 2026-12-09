@@ -18,7 +18,7 @@ export function SocialLinks() {
         <li key={label}>
           <a
             href={href}
-            className="flex items-center gap-2 py-3 text-ink underline decoration-linkedin/40 underline-offset-4 transition-colors hover:text-linkedin hover:decoration-linkedin focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-linkedin"
+            className="flex items-center gap-2 py-3 text-ink underline decoration-accent/40 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
           >
             <svg
               aria-hidden="true"

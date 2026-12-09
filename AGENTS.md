@@ -27,7 +27,9 @@ Vite 8, React 19, TypeScript 7, Tailwind CSS 4 (CSS-first, via
 - `src/App.tsx` — page shell; the `<h1>` is the accessible name
 - `src/components/Marquee.tsx` — decorative five-row marquee
 - `src/components/SocialLinks.tsx` — GitHub and LinkedIn links
-- `src/index.css` — Tailwind import, `@theme` tokens, marquee CSS
+- `src/components/ThemeToggle.tsx` — System / Light / Dark control, fixed top-right
+- `src/lib/theme.ts` — theme storage, resolution, and the `dark` class
+- `src/index.css` — Tailwind import, `@theme` tokens, dark overrides, marquee CSS
 - `public/favicon.svg` — blue tile with the Fraunces "D" as an outlined path
 
 No router, state library, or data fetching. Keep it that way unless required.
@@ -37,8 +39,13 @@ No router, state library, or data fetching. Keep it that way unless required.
 - Tailwind v4 has no `tailwind.config.js` or PostCSS config. Add design tokens
   in `@theme` inside `src/index.css`.
 - Tokens: `--color-paper`, `--color-paper-deep` (card panel), `--color-ink`,
-  `--color-linkedin`, `--color-linkedin-dark`, `--color-linkedin-light`.
-  Utilities: `bg-paper`, `bg-paper-deep`, `text-ink`, `bg-linkedin`.
+  `--color-linkedin` (h1 fill), `--color-linkedin-light`,
+  `--color-accent` (marquee stroke, link hover and focus), `--color-on-accent`
+  (text on the blue block), `--color-shadow` (card). Utilities: `bg-paper`,
+  `bg-paper-deep`, `text-ink`, `bg-linkedin`, `text-on-accent`.
+- Dark mode is token-level only: `:root.dark` overrides the palette and the
+  `dark` class on `<html>` is the single source of truth. Don't add `dark:`
+  utilities.
 - Font tokens: `--font-sans` (Inclusive Sans) and `--font-display`
   (Fraunces). The headline uses `font-display font-black`.
 - Custom breakpoint: `xs` = 30rem.
@@ -62,6 +69,9 @@ No router, state library, or data fetching. Keep it that way unless required.
 - Links are real UI: text labels (icons are `aria-hidden`), ≥44px tall targets,
   a visible `focus-visible` outline, and an underline so the affordance is not
   colour alone.
+- The theme control is a real `fieldset` + `legend` + native radios, so the
+  group has a name and arrow keys work. Never replace it with icon buttons
+  carrying `aria-pressed`.
 - No autoplay. Motion is pointer-driven only and must be skipped when
   `(prefers-reduced-motion: reduce)` or `(pointer: coarse)` matches; reset
   transforms when motion is disabled.
@@ -84,7 +94,13 @@ No router, state library, or data fetching. Keep it that way unless required.
 - `npm run lint` is oxlint; don't add ESLint or Biome.
 - Fraunces full latin woff2 is ~121 kB. Avoid adding more families or weights.
 - Arbitrary shadows with theme vars work:
-  `shadow-[6px_6px_0_var(--color-linkedin-dark)]`.
+  `shadow-[6px_6px_0_var(--color-shadow)]`.
+- `@theme` may only contain custom properties and `@keyframes`. Dark overrides
+  therefore live in `:root.dark` _outside_ `@theme`; nesting `@media` inside it
+  breaks the build and `prettier-plugin-tailwindcss` with it.
+- The inline boot script in `index.html` duplicates the resolution logic in
+  `src/lib/theme.ts` (it must run before paint). Change both together, and keep
+  the storage key `theme` in sync.
 - The production URL is hardcoded twice in `index.html` (`canonical` and
   `og:url`). Update both together.
 - `favicon.svg` holds a glyph converted to a path, not `<text>`: an SVG favicon

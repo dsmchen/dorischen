@@ -10,6 +10,18 @@
     />
     <link rel="canonical" href="https://dorischen.vercel.app/" />
     <meta name="theme-color" content="#0a66c2" />
+    <script>
+      try {
+        const s = localStorage.getItem('theme');
+        const dark =
+          s === 'dark' ||
+          (s !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.classList.toggle('dark', dark);
+        document.documentElement.style.backgroundColor = dark
+          ? '#14181b'
+          : '#f4f2ee';
+      } catch {}
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <meta property="og:type" content="website" />

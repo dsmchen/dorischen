@@ -14,6 +14,8 @@ Live: <https://dorischen.vercel.app/>
   under the name inside the same card.
 - **Fraunces 900 + Inclusive Sans** — self-hosted variable fonts via Fontsource.
 - **LinkedIn blue palette** — defined as Tailwind `@theme` tokens.
+- **Dark mode** — System / Light / Dark control, defaulting to the OS
+  preference and persisted in `localStorage`.
 - **Social metadata** — title, description, canonical URL, Open Graph and
   Twitter card metadata, plus a Fraunces "D" favicon.
 - **Accessible by construction** — the marquee is decorative (`aria-hidden`,
@@ -56,6 +58,8 @@ src/
   App.tsx                    page shell; card with h1, role, links
   components/Marquee.tsx     decorative five-row marquee
   components/SocialLinks.tsx GitHub and LinkedIn links
+  components/ThemeToggle.tsx System / Light / Dark control
+  lib/theme.ts               theme storage, resolution, dark class
   index.css                  Tailwind import, @theme tokens, marquee CSS
 public/
   favicon.svg                Fraunces "D" monogram
